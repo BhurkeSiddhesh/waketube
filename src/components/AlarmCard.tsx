@@ -1,6 +1,7 @@
 import React from 'react';
 import { Alarm, DAYS_LABELS, DayOfWeek } from '../types';
 import { Trash2, Play, Pencil } from 'lucide-react';
+import { isValidYouTubeUrl } from '../utils/youtube';
 import clsx from 'clsx';
 
 interface AlarmCardProps {
@@ -56,7 +57,7 @@ const AlarmCard: React.FC<AlarmCardProps> = React.memo(({ alarm, onToggle, onDel
             </span>
           </div>
           <p className="text-gray-500 text-sm mt-1 truncate">{alarm.label || 'Alarm'}</p>
-          {alarm.videoUrl && (
+          {alarm.videoUrl && isValidYouTubeUrl(alarm.videoUrl) && (
             <a
               href={alarm.videoUrl}
               target="_blank"
