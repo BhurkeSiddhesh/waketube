@@ -130,7 +130,7 @@ const AddAlarmModal: React.FC<AddAlarmModalProps> = React.memo(({ onClose, onSav
       time,
       days: selectedDays,
       enabled: editingAlarm?.enabled ?? true,
-      videoUrl,
+      videoUrl: isValidYouTubeUrl(videoUrl) ? videoUrl : '',
       label: label || suggestedLabel,
     };
 

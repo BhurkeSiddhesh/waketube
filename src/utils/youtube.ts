@@ -5,6 +5,10 @@
 export function isValidYouTubeUrl(url: string): boolean {
     try {
         const urlObj = new URL(url);
+        // Ensure strictly web protocols
+        if (urlObj.protocol !== 'https:' && urlObj.protocol !== 'http:') {
+            return false;
+        }
         const hostname = urlObj.hostname.toLowerCase();
         // Allow valid YouTube domains
         const validDomains = ['www.youtube.com', 'youtube.com', 'm.youtube.com', 'youtu.be', 'music.youtube.com'];

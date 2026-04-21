@@ -24,6 +24,15 @@ describe('YouTube Utils Security', () => {
     it('should reject malformed URLs', () => {
         expect(isValidYouTubeUrl('not-a-url')).toBe(false);
     });
+    it('should reject javascript: protocol', () => {
+        expect(isValidYouTubeUrl('javascript:alert(1)')).toBe(false);
+    });
+    it('should reject data: protocol', () => {
+        expect(isValidYouTubeUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
+    });
+    it('should reject file: protocol', () => {
+        expect(isValidYouTubeUrl('file:///etc/passwd')).toBe(false);
+    });
   });
 
   describe('extractVideoId', () => {
